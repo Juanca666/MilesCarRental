@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.env
+docker-compose.override.yml
+.DS_Store

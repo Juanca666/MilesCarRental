@@ -1,0 +1,449 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MilesCarRental</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Imagen/1.png');
+            background-size: cover;
+            background-position: center;
+
+        }
+
+        header {
+            background: #000000;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+            header h1 {
+                font-size: 24px;
+                font-weight: 600;
+            }
+
+            header span {
+                font-size: 13px;
+                color: #aaa;
+            }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 32px;
+        }
+
+            .card h2 {
+                font-size: 18px;
+                margin-bottom: 24px;
+                color: #1a1a2e;
+                padding-left: 12px;
+            }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+            input:focus {
+                border-color: #e63946;
+            }
+
+        .hint {
+            font-size: 11px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        button {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+            button:hover {
+                background: #666;
+            }
+
+            button:disabled {
+                background: #ccc;
+                cursor: not-allowed;
+            }
+
+        .error {
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            color: #c1121f;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .resultados-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: #000000;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .vehiculos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .vehiculo-card {
+            border: 1.5px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .vehiculo-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            }
+
+        .vehiculo-marca {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .vehiculo-modelo {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .vehiculo-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background: #f0f4f8;
+            color: #444;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .vehiculo-precio {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+            .vehiculo-precio span {
+                font-size: 13px;
+                color: #999;
+                font-weight: 400;
+            }
+
+        .vehiculo-ciudad {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            display: none;
+        }
+
+        .ubicaciones-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ubicacion-tag {
+            background: #f0f4f8;
+            border: 1px solid #ddd;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #444;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .ubicacion-tag:hover {
+                background: #1a1a2e;
+                color: white;
+                border-color: #1a1a2e;
+            }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>MilesCarRental</h1>
+            <span>Sistema de búsqueda de vehículos disponibles</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Ciudades disponibles -->
+        <div class="card">
+            <h2>Ciudades con sede disponible</h2>
+            <div class="ubicaciones-lista" id="ubicaciones-lista">
+                <span style="color:#999;font-size:14px">Cargando ciudades...</span>
+            </div>
+        </div>
+
+        <!-- Formulario de búsqueda -->
+        <div class="card">
+            <h2>Buscar vehículos disponibles</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ciudad del cliente</label>
+                    <input type="text" id="ciudadCliente" placeholder="Ej: Cartagena" />
+                    <span class="hint">Ciudad donde se encuentra el cliente</span>
+                </div>
+                <div class="form-group">
+                    <label>Ciudad de recogida</label>
+                    <input type="text" id="ciudadRecogida" placeholder="Ej: Bogotá" />
+                    <span class="hint">Ciudad donde recoge el vehículo</span>
+                </div>
+                <div class="form-group">
+                    <label>Ciudad de devolución</label>
+                    <input type="text" id="ciudadDevolucion" placeholder="Ej: Medellín" />
+                    <span class="hint">Ciudad donde devuelve el vehículo</span>
+                </div>
+            </div>
+            <button onclick="buscarVehiculos()" id="btnBuscar">Buscar vehículos</button>
+            <div class="error" id="error-msg"></div>
+        </div>
+
+        <!-- Resultados -->
+        <div class="card" id="resultados-card" style="display:none">
+            <div class="resultados-header">
+                <h2>Vehículos disponibles</h2>
+                <span class="badge" id="total-badge">0 vehículos</span>
+            </div>
+            <div class="loading" id="loading">Buscando vehículos...</div>
+            <div class="vehiculos-grid" id="vehiculos-grid"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const API = 'http://localhost:8080';
+
+        async function cargarUbicaciones() {
+            try {
+                const res = await fetch(`${API}/api/Ubicaciones`);
+                const data = await res.json();
+                const lista = document.getElementById('ubicaciones-lista');
+                const ciudades = [...new Set(data.map(u => u.ciudad))];
+                lista.innerHTML = ciudades.map(ciudad =>
+                    `<span class="ubicacion-tag" onclick="autocompletar('${ciudad}')">${ciudad}</span>`
+                ).join('');
+            } catch {
+                document.getElementById('ubicaciones-lista').innerHTML =
+                    '<span style="color:#999">No se pudieron cargar las ciudades</span>';
+            }
+        }
+
+        function autocompletar(ciudad) {
+            document.getElementById('ciudadRecogida').value = ciudad;
+            document.getElementById('ciudadDevolucion').value = ciudad;
+        }
+
+        async function buscarVehiculos() {
+            const ciudadCliente = document.getElementById('ciudadCliente').value.trim();
+            const ciudadRecogida = document.getElementById('ciudadRecogida').value.trim();
+            const ciudadDevolucion = document.getElementById('ciudadDevolucion').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            const btn = document.getElementById('btnBuscar');
+
+            if (!ciudadCliente || !ciudadRecogida || !ciudadDevolucion) {
+                mostrarError('Por favor completa todos los campos.');
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Buscando...';
+
+            document.getElementById('resultados-card').style.display = 'block';
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('vehiculos-grid').innerHTML = '';
+
+            try {
+                const res = await fetch(`${API}/api/Vehiculos/buscar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ciudadCliente, ciudadRecogida, ciudadDevolucion })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    mostrarError(data.mensaje || 'Error al buscar vehículos.');
+                    document.getElementById('resultados-card').style.display = 'none';
+                    return;
+                }
+
+                mostrarVehiculos(data);
+
+            } catch {
+                mostrarError('No se pudo conectar con el servidor. Verifica que la API esté corriendo.');
+                document.getElementById('resultados-card').style.display = 'none';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Buscar vehículos';
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function formatearPrecio(precio, moneda) {
+            if (moneda === 'COP') {
+                return new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(precio);
+            } else {
+                return new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(precio);
+            }
+        }
+
+        function mostrarVehiculos(vehiculos) {
+            const grid = document.getElementById('vehiculos-grid');
+            const badge = document.getElementById('total-badge');
+
+            badge.textContent = `${vehiculos.length} vehículo${vehiculos.length !== 1 ? 's' : ''}`;
+
+            if (vehiculos.length === 0) {
+                grid.innerHTML = '<div class="empty">No hay vehículos disponibles para esta búsqueda.</div>';
+                return;
+            }
+
+            grid.innerHTML = vehiculos.map(v => `
+                    <div class="vehiculo-card">
+                        <div class="vehiculo-marca">${v.marca}</div>
+                        <div class="vehiculo-modelo">${v.modelo} · ${v.año}</div>
+                        <div class="vehiculo-info">
+                            <span class="tag">${v.categoria}</span>
+                            <span class="tag">${v.mercado}</span>
+                        </div>
+                        <div class="vehiculo-precio">
+                            ${formatearPrecio(v.precioPorDia, v.moneda)} <span>/ día</span>
+                        </div>
+                        <div class="vehiculo-ciudad"> ${v.ciudadDisponible}</div>
+                    </div>
+                `).join('');
+        }
+
+        function mostrarError(msg) {
+            const el = document.getElementById('error-msg');
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter') buscarVehiculos();
+        });
+
+        cargarUbicaciones();
+    </script>
+
+</body>
+</html>
